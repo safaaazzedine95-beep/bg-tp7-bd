@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur formulaire">
+        <!-- Formulaire de modification : envoi en POST vers /updatePerson -->
+        <form action="/updatePerson" method="POST">
+            <p>id: <input type="text" name="valId" id="form_id" required></p>
+            <p>Nom: <input type="text" name="valNom" id="form_nom" required></p>
+            <p>Prénom: <input type="text" name="valPrenom" id="form_prenom" required></p>
+            <p>Points: <input type="text" name="valPoints" id="form_points" required></p>
+            <div class="boutons">
+                <!-- Annuler : retour à la page d'accueil -->
+                <a href="/" class="btn btn-annuler">Annuler</a>
+                <input type="submit" class="btn btn-modifier" value="Modifier">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

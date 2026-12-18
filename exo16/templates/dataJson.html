@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur">
+        <h2>Contenu de la table person (JSON)</h2>
+        <!-- Affichage des données au format JSON (filtre Jinja2 tojson) -->
+        <pre id="json_data">{{ personnes | tojson(indent=2) }}</pre>
+        <div class="boutons">
+            <!-- Retour : retour à la page d'accueil -->
+            <a href="/" class="btn btn-annuler">Retour</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des personnes</title>
+</head>
+<body>
+    <h1>Result:</h1>
+    <table border=1>
+    <!-- Boucle Jinja2 : une ligne HTML par ligne de la table person -->
+    {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td> <!-- id -->
+            <td>{{ row[1] }}</td> <!-- nom -->
+            <td>{{ row[2] }}</td> <!-- prénom -->
+            <td>{{ row[3] }}</td> <!-- points -->
+        </tr>
+    {% endfor %}
+    </table>
+</body>
+</html>

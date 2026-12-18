@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur formulaire">
+        <!-- Formulaire d'ajout : envoi en POST vers /addPerson -->
+        <form action="/addPerson" method="POST">
+            <p>Nom: <input type="text" name="valNom" id="form_nom" required></p>
+            <p>Prénom: <input type="text" name="valPrenom" id="form_prenom" required></p>
+            <p>Points: <input type="text" name="valPoints" id="form_points" required></p>
+            <div class="boutons">
+                <!-- Annuler : retour à la page d'accueil -->
+                <a href="/" class="btn btn-annuler">Annuler</a>
+                <input type="submit" class="btn btn-ajouter" value="Ajouter">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

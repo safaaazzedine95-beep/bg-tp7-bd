@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+</head>
+<body>
+    <!-- Formulaire : envoie les données en POST vers la route /addPerson -->
+    <form action="/addPerson" method="POST">
+        <p>Nom: <input type="text" name="valNom" id="form_nom"></p>
+        <p>Prénom: <input type="text" name="valPrenom" id="form_prenom"></p>
+        <p>Points: <input type="text" name="valPoints" id="form_points"></p>
+        <input type="submit" value="Insérer">
+    </form>
+</body>
+</html>

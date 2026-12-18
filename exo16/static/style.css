@@ -1,0 +1,93 @@
+/* Style général de la page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Conteneur principal (carte blanche centrée) */
+.conteneur {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+/* Variante pour les formulaires : plus étroite avec marge interne */
+.conteneur.formulaire {
+    max-width: 420px;
+    padding: 20px;
+}
+
+/* Tableau des personnes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* En-tête bleu */
+th {
+    background: #007bbd;
+    color: #fff;
+    text-align: left;
+    padding: 12px;
+}
+
+/* Cellules du tableau */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Pied du tableau : nombre de lignes et total des points */
+.pied {
+    display: flex;
+    justify-content: space-between;
+    background: #eee;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* Zone des boutons alignés à droite */
+.boutons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px;
+}
+
+/* Style commun des boutons */
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Couleurs de chaque bouton */
+.btn-console   { background: #bf8f00; }
+.btn-supprimer { background: #ff0000; }
+.btn-modifier  { background: #000000; }
+.btn-ajouter   { background: #00b300; }
+.btn-annuler   { background: #777777; }
+
+/* Champs des formulaires */
+input[type="text"] {
+    padding: 6px;
+    width: 70%;
+    border: 1px solid #aaa;
+}
+
+/* Bloc JSON */
+pre {
+    background: #f0f0f0;
+    padding: 15px;
+    overflow: auto;
+    margin: 0;
+}

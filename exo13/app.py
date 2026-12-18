@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+# Exo13 : Insertion + Mise à jour d'une personne (Flask + MySQL)
+
+from flask import Flask, render_template, request, redirect
+# Step_1 : import du connecteur Flask_MySQL
+from flaskext.mysql import MySQL
+
+# Création de l'application Flask
+app = Flask(__name__)
+
+# Step_2 : création de l'objet MySQL
+mysql = MySQL()
+
+# Step_4 : paramètres de connexion au serveur SGBD
+app.config['MYSQL_DATABASE_HOST'] = 'localhost'
+app.config['MYSQL_DATABASE_PORT'] = 3306
+app.config['MYSQL_DATABASE_USER'] = 'root'
+app.config['MYSQL_DATABASE_PASSWORD'] = 'pass_root'
+app.config['MYSQL_DATABASE_DB'] = 'db_persons'
+
+# Step_3 : liaison du connecteur MySQL avec l'application Flask
+mysql.init_app(app)
+
+
+# Route /formAdd : affiche le formulaire d'insertion
+
+@app.route('/formAdd')
+def formAdd():
+    return render_template('formAdd.html')
+
+
+# Route /addPerson : insère une personne dans la table person
+
+@app.route('/addPerson', methods=["POST"])
+def doAddPerson():
+    # Récupération des données du formulaire
+    nom = request.form["valNom"]
+    prenom = request.form["valPrenom"]
+    points = request.form["valPoints"]
+
+    # Se connecter à la base de données
+    conn = mysql.connect()
+    # On crée un curseur
+    cursor = conn.cursor()
+
+    # Récupérer le max ID (max(id) donne la plus grande valeur de la colonne id)
+    cursor.execute("SELECT MAX(id) FROM person")
+    # fetchall() renvoie un tuple de tuples : on prend le premier élément
+    max_ID = cursor.fetchall()[0][0]
+    # Si la table est vide, max_ID vaut None : on repart de 0
+    if max_ID is None:
+        max_ID = 0
+    new_ID = max_ID + 1
+
+    # On exécute la requête SQL d'insertion (requête paramétrée)
+    cursor.execute(
+        "INSERT INTO person (id, nom, prenom, points) VALUES (%s, %s, %s, %s)",
+        (new_ID, nom, prenom, points)
+    )
+
+    # On confirme notre requête
+    conn.commit()
+    cursor.close()
+
+    # On redirige vers la route /formAdd (au lieu de retourner une template)
+    return redirect('formAdd')
+
+
+# Route /formUpdate : affiche le formulaire de mise à jour
+
+@app.route('/formUpdate')
+def formUpdate():
+    return render_template('formUpdate.html')
+
+
+# Route /updatePerson : modifie une personne selon son id
+
+@app.route('/updatePerson', methods=["POST"])
+def doUpdatePerson():
+    # Récupération des données du formulaire
+    id = request.form["valId"]
+    nom = request.form["valNom"]
+    prenom = request.form["valPrenom"]
+    points = request.form["valPoints"]
+
+    # Connexion à la base de données et création du curseur
+    conn = mysql.connect()
+    cursor = conn.cursor()
+
+    # Requête UPDATE : on modifie la ligne dont l'id correspond
+    cursor.execute(
+        "UPDATE person SET nom=%s, prenom=%s, points=%s WHERE id=%s",
+        (nom, prenom, points, id)
+    )
+
+    # Confirmation de la requête et fermeture du curseur
+    conn.commit()
+    cursor.close()
+
+    # Retour au formulaire de mise à jour
+    return redirect('/formUpdate')
+
+
+# Lancement du serveur sur le port 5000
+if __name__ == '__main__':
+    app.run(port=5000, debug=True)
